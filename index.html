@@ -297,22 +297,38 @@ h2{font-size:clamp(1.85rem,4vw,2.9rem);margin-bottom:10px}
 .bento-card:hover .world,.bento-card:hover .econ,.bento-card:hover .lives,
 .bento-card:hover .arena,.bento-card:hover .guard{border-color:color-mix(in srgb,var(--accent) 34%,var(--stroke))}
 
-/* store showcase - replaces the old game-mode feature grid */
-.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.showcase-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;
+/* Store showcase — clean, themed cards with a little more visual depth */
+.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.showcase-card{--store-tint:var(--accent);position:relative;isolation:isolate;overflow:hidden;min-height:218px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:23px;border-radius:20px;
   text-decoration:none;color:var(--f-text);
-  background:linear-gradient(158deg,color-mix(in srgb,var(--accent) 12%,rgba(255,255,255,.03)),rgba(255,255,255,.02));
-  border:1px solid color-mix(in srgb,var(--accent) 16%,var(--stroke));
-  transition:transform .25s ease,border-color .25s ease,box-shadow .3s ease}
-.showcase-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 46%,transparent);
-  box-shadow:0 22px 46px -26px color-mix(in srgb,var(--accent) 55%,transparent)}
-.showcase-tag{font:700 .64rem var(--ui);letter-spacing:.12em;text-transform:uppercase;
-  color:color-mix(in srgb,var(--accent) 80%,#fff)}
-.showcase-card h3{font-family:"Space Grotesk",var(--body),system-ui,sans-serif;font-size:1.15rem;font-weight:600;
-  letter-spacing:-.01em;color:var(--f-text);margin:0}
-.showcase-card p{color:var(--f-muted);font-size:.9rem;line-height:1.55;margin:0}
-.showcase-go{margin-top:auto;padding-top:6px;font:700 .8rem var(--ui);
-  color:color-mix(in srgb,var(--accent) 85%,#fff)}
+  background:linear-gradient(145deg,color-mix(in srgb,var(--store-tint) 15%,rgba(255,255,255,.045)),rgba(12,10,22,.72) 72%);
+  border:1px solid color-mix(in srgb,var(--store-tint) 30%,var(--stroke));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 12px 28px rgba(0,0,0,.13);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.showcase-card::before{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-62px;top:-78px;
+  border-radius:50%;background:var(--store-tint);opacity:.19;filter:blur(36px);transition:opacity .24s,transform .24s}
+.showcase-card::after{content:"";position:absolute;z-index:-1;inset:auto 18px 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--store-tint),transparent);opacity:.65}
+.showcase-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--store-tint) 62%,white 8%);
+  box-shadow:0 20px 42px -24px color-mix(in srgb,var(--store-tint) 62%,transparent),inset 0 1px 0 rgba(255,255,255,.08)}
+.showcase-card:hover::before{opacity:.3;transform:scale(1.16)}
+.showcase-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.showcase-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;
+  color:var(--store-tint);font-size:26px;background:color-mix(in srgb,var(--store-tint) 17%,transparent);
+  border:1px solid color-mix(in srgb,var(--store-tint) 38%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.showcase-tag{font:700 .64rem var(--ui);letter-spacing:.13em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--store-tint) 84%,#fff);padding:6px 9px;border-radius:99px;
+  background:color-mix(in srgb,var(--store-tint) 11%,transparent);border:1px solid color-mix(in srgb,var(--store-tint) 25%,transparent)}
+.showcase-card h3{font-family:"Space Grotesk",var(--body),system-ui,sans-serif;font-size:1.32rem;font-weight:700;
+  letter-spacing:-.025em;color:var(--f-text);margin:2px 0 0}
+.showcase-card p{color:var(--f-muted);font-size:.88rem;line-height:1.55;margin:0;max-width:34ch}
+.showcase-go{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:7px;font:700 .78rem var(--ui);
+  color:color-mix(in srgb,var(--store-tint) 88%,#fff)}
+.showcase-go::after{content:"↗";font-size:1rem;transition:transform .2s}
+.showcase-card:hover .showcase-go::after{transform:translate(3px,-2px)}
+@media(max-width:760px){.showcase-grid{grid-template-columns:1fr;gap:12px}.showcase-card{min-height:190px;padding:19px}}
+@media(min-width:761px) and (max-width:980px){.showcase-grid{gap:12px}.showcase-card{padding:18px}}
 
 /* store search + most popular rank (index page) */
 .store-searchbar{display:flex;gap:10px;margin:4px 0 16px}
@@ -788,8 +804,8 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
       <div class="features-head">
         <div>
           <p class="features-kicker">Server store</p>
-          <h2>Ranks, coins &amp; crate keys</h2>
-          <p>Support the server and unlock perks, balance and crate keys - everything is delivered to your account automatically.</p>
+          <h2>Ranks, Shards &amp; Crate Keys</h2>
+          <p>Unlock exclusive perks, collect Shards and open crate rewards — your next upgrade starts here.</p>
         </div>
         <span class="features-live"><span class="dot"></span><b id="featuresPlayers">–</b> players online</span>
       </div>
@@ -802,12 +818,12 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
       <div class="features-head">
         <div>
           <p class="features-kicker">Find anything</p>
-          <h2>Search the store</h2>
-          <p>Type a name to jump straight to a rank, coin pack or key bundle.</p>
+          <h2>Explore the Store</h2>
+          <p>Find your next rank, Shard pack or crate key bundle in seconds.</p>
         </div>
       </div>
       <form class="store-searchbar" id="searchForm" role="search">
-        <input id="searchInput" type="search" placeholder="Search ranks, coins, keys…" autocomplete="off" aria-label="Search the store">
+        <input id="searchInput" type="search" placeholder="Search ranks, shards, keys…" autocomplete="off" aria-label="Explore the Store">
       </form>
       <div id="searchResults" class="search-results" hidden></div>
       <div id="popularRank" class="popular-rank" hidden></div>
@@ -1478,9 +1494,9 @@ function buildBento(features){
 
 /* the store showcase links straight to the store pages */
 const SHOWCASE=[
-  {tag:"Perks",title:"Ranks",text:"Coloured names, extra homes, fly and more - pick the tier that fits you.",page:"ranks"},
-  {tag:"Balance",title:"Coins",text:"Top up in-game coins and spend them in shops, auctions and cosmetics.",page:"coins"},
-  {tag:"Crates",title:"Crate keys",text:"Unlock common, rare and legendary crates with key bundles.",page:"keys"}
+  {tag:"EXCLUSIVE PERKS",title:"Ranks",icon:"♛",tint:"#b76cff",text:"Unlock special perks, standout styles and upgrades that make your adventure yours.",page:"ranks"},
+  {tag:"IN-GAME CURRENCY",title:"Shards",icon:"✧",tint:"#48d9ff",text:"Get Shards for in-game purchases, upgrades and other server rewards.",page:"coins"},
+  {tag:"UNLOCK REWARDS",title:"Crate Keys",icon:"⚿",tint:"#ffc45e",text:"Open crates, discover rare rewards and see what your next key will unlock.",page:"keys"}
 ];
 function buildShowcase(){
   const grid=document.getElementById("showcaseGrid");
@@ -1488,11 +1504,15 @@ function buildShowcase(){
   grid.innerHTML="";
   SHOWCASE.forEach(item=>{
     const card=nodeEl("a","showcase-card reveal");
+    card.style.setProperty("--store-tint",item.tint);
     card.href=storeUrl(item.page);
-    card.appendChild(nodeEl("span","showcase-tag",item.tag));
+    const top=nodeEl("div","showcase-top");
+    top.appendChild(nodeEl("span","showcase-icon",item.icon));
+    top.appendChild(nodeEl("span","showcase-tag",item.tag));
+    card.appendChild(top);
     card.appendChild(nodeEl("h3",null,item.title));
     card.appendChild(nodeEl("p",null,item.text));
-    card.appendChild(nodeEl("span","showcase-go","Open store →"));
+    card.appendChild(nodeEl("span","showcase-go","Explore store"));
     grid.appendChild(card);
   });
 }
